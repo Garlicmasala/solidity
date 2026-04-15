@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFT & Virtual Goods Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Marketplace</h1>
+      <div id="loginArea" class="login-panel"></div>
+    </header>
+
+    <main>
+      <section class="card" id="userArea">
+        <h2>User Access</h2>
+        <div class="login-buttons">
+          <button onclick="googleLogin()">Google Login</button>
+          <button onclick="microsoftLogin()">Microsoft Login</button>
+          <button onclick="firefoxLogin()">Firefox Login</button>
+        </div>
+        <div class="divider">or</div>
+        <form id="localLoginForm" onsubmit="return handleLocalLogin(event)">
+          <input type="text" id="localUsername" placeholder="Username" required />
+          <input type="password" id="localPassword" placeholder="Password" required />
+          <button type="submit">Local Login / Register</button>
+        </form>
+      </section>
+
+      <section class="card" id="walletArea">
+        <h2>Wallet & Contract</h2>
+        <button onclick="connectWallet()">Connect Wallet</button>
+        <p>Connected account: <span id="accountAddress">not connected</span></p>
+        <p>Marketplace contract: <span id="contractAddress">unset</span></p>
+        <p>Current mode: <span id="userMode">anonymous</span></p>
+      </section>
+
+      <section class="card" id="listItemArea">
+        <h2>List a Good</h2>
+        <form id="listItemForm" onsubmit="return listItem(event)">
+          <input type="text" id="itemUri" placeholder="Metadata URI or local file name" required />
+          <input type="number" id="itemPrice" placeholder="Price in ETH" min="0.0001" step="0.0001" required />
+          <input type="text" id="itemCategory" placeholder="Category (e.g. Art, Music, Miscellaneous)" required />
+          <label>
+            <input type="checkbox" id="itemIsNft" /> NFT sale
+          </label>
+          <input type="text" id="itemNftContract" placeholder="NFT contract address (if NFT)" />
+          <input type="number" id="itemTokenId" placeholder="NFT tokenId (if NFT)" />
+          <input type="text" id="itemPaymentToken" placeholder="ERC20 address or leave blank for ETH" />
+          <button type="submit">List Item</button>
+        </form>
+        <form id="uploadForm" onsubmit="return uploadFile(event)">
+          <label>Upload local file (demo only)</label>
+          <input type="file" id="uploadFileInput" />
+          <button type="submit">Store file locally</button>
+        </form>
+      </section>
+
+      <section class="card" id="itemsArea">
+        <h2>Marketplace Listings</h2>
+        <button onclick="refreshItems()">Refresh Listings</button>
+        <div id="itemsList"></div>
+      </section>
+
+      <section class="card" id="downloadsArea">
+        <h2>Purchased Goods</h2>
+        <button onclick="refreshDownloads()">Refresh Downloads</button>
+        <div id="downloadsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "nft-marketplace",
+  "version": "0.1.0",
+  "description": "A marketplace for NFTs and virtual goods with ETH and ERC20 support.",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "start": "npx http-server frontend -p 8080"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "@openzeppelin/contracts": "^4.9.0",
+    "hardhat": "^2.17.0"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}
